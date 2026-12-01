@@ -1,0 +1,190 @@
+#include <SFML/Graphics.hpp>
+#include <iostream>
+#include <cstdlib>
+using namespace sf;
+using namespace std;
+
+const unsigned int WINDOW_WIDTH = 800;
+const unsigned int WINDOW_HEIGHT = 800;
+
+const int BOARD_WIDTH = 20;
+const int BOARD_HEIGHT = 20;
+const int BLOCK_SIZE = 40; 
+int plansza[BOARD_HEIGHT + 1][BOARD_WIDTH];
+Vector2f grawitacja(0.f, 40.f);
+
+
+
+const Color COLORS[] = {
+    Color(20, 20, 20),    // 0: 
+    Color::Cyan,          // 1: I
+    Color::Blue,          // 2: J
+    Color(255, 165, 0),   // 3: L 
+    Color::Yellow,        // 4: O
+    Color::Green,         // 5: S
+    Color(128, 0, 128),   // 6: T 
+    Color::Red,            // 7: Z
+    Color(0,0,0)       // 8 :NULL
+};
+struct Piece {
+    int type; 
+    int x, y;
+    Vector2i shape[4]; 
+};
+
+
+void drawBoard(RenderWindow& window)
+{
+    RectangleShape block(Vector2f(BLOCK_SIZE, BLOCK_SIZE));
+
+    block.setOutlineThickness(-1.0f); 
+    block.setOutlineColor(Color(40, 40, 40));
+
+    for (int y = 0; y < BOARD_HEIGHT; y++)
+    {
+        for (int x = 0; x < BOARD_WIDTH; x++)
+        {
+            int colorIndex = plansza[x][y];
+
+
+            block.setFillColor(COLORS[colorIndex]);
+
+
+            block.setPosition(Vector2f(x * BLOCK_SIZE, y * BLOCK_SIZE));
+
+            window.draw(block);
+
+
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+const Vector2i SHAPES[7][4] = {
+    // 0 (type 1): I - prosta linia
+    { { -1, 0 },{ 0, 0 },{ 1, 0 },{ 2, 0 } },
+
+    // 1 (type 2): J
+    { { -1, -1 },{ -1, 0 },{ 0, 0 },{ 1, 0 } },
+
+    // 2 (type 3): L
+    { { -1, 0 },{ 0, 0 },{ 1, 0 },{ 1, -1 } },
+
+    // 3 Kwadrat
+    { { 0, 0 },{ 1, 0 },{ 0, -1 },{ 1, -1 } },
+    // 4 falownik1
+    { { -1, 0 },{ 0, 0 },{ 0, -1 },{ 1, -1 } }
+
+};
+
+vector klocki(4, RectangleShape(Vector2f(BLOCK_SIZE, BLOCK_SIZE)));
+
+
+Piece spawnPiece(RenderWindow& window, int shapeIndex) {
+    RectangleShape kloc(Vector2f(BLOCK_SIZE, BLOCK_SIZE));
+    Piece p;
+    p.x = BOARD_WIDTH / 2;   
+    p.y = 1;                 
+
+    for (int i = 0; i < 4; ++i) {
+        p.shape[i] = SHAPES[shapeIndex][i];
+        kloc.setFillColor(COLORS[shapeIndex + 1]);
+        kloc.setPosition(Vector2f((p.x + p.shape[i].x) * BLOCK_SIZE, (p.y + p.shape[i].y) * BLOCK_SIZE));
+        window.draw(kloc);
+        klocki[i] = kloc;
+        
+    }
+    return p;
+
+}
+
+
+
+
+Clock zegar;
+Clock spadek;
+
+int main() {
+    RenderWindow window(VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "TETRIS - SFML 3 C++");
+    window.setFramerateLimit(60);
+    spawnPiece(window, 0);
+    for (int y = 0; y < BOARD_HEIGHT + 1; y++)
+    {
+        for (int x = 0; x < BOARD_WIDTH; x++)
+        {
+            if (y < BOARD_HEIGHT)
+            {
+                plansza[x][y] = 0;
+            }
+            if (y == BOARD_HEIGHT)
+            {
+                plansza[x-1][y] = 8;
+            }
+        }
+
+    }
+    
+
+
+
+    while (window.isOpen()) {
+        float deltaTime = zegar.restart().asSeconds();
+
+        while (const auto event = window.pollEvent()) {
+            if (event->is<Event::Closed>()) {
+                window.close();
+            }
+        }
+        drawBoard(window);
+        
+        if (spadek.getElapsedTime().asSeconds() >= 0.1f)
+        {
+
+            for (int i = 0; i < 4; i++)
+            {
+                klocki[i].move(grawitacja); 
+            }
+           spadek.restart(); 
+           for (int i = 0; i < 4; i++)
+           {
+               Vector2f koordynaty = klocki[i].getPosition();
+               int wysokosc = koordynaty.y/BLOCK_SIZE;
+               int szerokosc = koordynaty.x/ BLOCK_SIZE;
+               if (plansza[szerokosc][wysokosc] > 0)
+               {
+                   for (int i = 0; i < 4; i++)
+                   {
+                       klocki[i].move(-grawitacja);
+                       Vector2f koordynaty = klocki[i].getPosition();
+                       int wysokosc = koordynaty.y / BLOCK_SIZE;
+                       int szerokosc = koordynaty.x / BLOCK_SIZE;
+                       plansza[szerokosc][wysokosc] = 1;
+
+                   }
+                   spawnPiece(window, 0);
+
+                   break;
+               }
+           }
+
+        }
+
+        for (int i = 0; i < 4; i++)
+        {
+            window.draw(klocki[i]);
+        }
+
+        window.display();
+
+    }
+
+    return 0;
+}
