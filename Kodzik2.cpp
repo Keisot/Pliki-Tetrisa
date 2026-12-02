@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <random>
+#include <SFML/Audio.hpp>
 using namespace sf;
 using namespace std;
 
@@ -116,7 +117,13 @@ Clock spadek;
 Clock zegarKlawiatury;
 int randomNum = 0;
 
-int main() {
+int main()
+{
+    Music soundtrack;
+    soundtrack.openFromFile("Tetris99-MainTheme.mp3");
+    soundtrack.setLooping(true);
+    soundtrack.setVolume(45.f);
+    soundtrack.play();
     RenderWindow window(VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "TETRIS - SFML 3 C++");
     window.setFramerateLimit(60);
     srand(time(0));
