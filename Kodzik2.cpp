@@ -12,6 +12,7 @@ const int BOARD_HEIGHT = 20;
 const int BLOCK_SIZE = 40; 
 int plansza[BOARD_HEIGHT + 1][BOARD_WIDTH];
 Vector2f grawitacja(0.f, 40.f);
+Vector2f prawo(40.f, 0.f);
 
 
 
@@ -138,23 +139,101 @@ int main() {
     while (window.isOpen()) {
         float deltaTime = zegar.restart().asSeconds();
 
-        while (const auto event = window.pollEvent()) {
-            if (event->is<Event::Closed>()) {
+        while (const auto event = window.pollEvent())
+        {
+            if (event->is<Event::Closed>())
+            {
                 window.close();
             }
         }
         drawBoard(window);
         
-        if (spadek.getElapsedTime().asSeconds() >= 0.1f)
+
+
+        if (spadek.getElapsedTime().asSeconds() >= 0.05f)
         {
 
             for (int i = 0; i < 4; i++)
             {
                 klocki[i].move(grawitacja); 
             }
+            if (Keyboard::isKeyPressed(Keyboard::Key::D))
+            {
+                for (int i = 3; i >= 0; i--)
+                {
+                    klocki[i].move(prawo);
+                    Vector2f koordynaty = klocki[i].getPosition();
+                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+                    
+                    if (plansza[szerokosc][wysokosc] > 0 or szerokosc == 20)
+                    {
+
+                        klocki[i].move(-prawo);
+                        break;
+                    }
+                }
+                for (int i = 0; i < 4; i++)
+                {
+                    window.draw(klocki[i]);
+                }
+                
+            }
+            if (Keyboard::isKeyPressed(Keyboard::Key::A))
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    klocki[i].move(-prawo);
+                    Vector2f koordynaty = klocki[i].getPosition();
+                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+
+                    if (plansza[szerokosc][wysokosc] > 0 or szerokosc == -1)
+                    {
+                        klocki[i].move(prawo);
+                        break;
+                    }
+                }
+                for (int i = 0; i < 4; i++)
+                {
+                    window.draw(klocki[i]);
+                }
+
+            }
+            if (Keyboard::isKeyPressed(Keyboard::Key::S))
+            {
+                for (int i = 0; i < 4; i++)
+                {
+
+                    klocki[i].move(grawitacja);
+                    Vector2f koordynaty = klocki[i].getPosition();
+                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+                    if (plansza[szerokosc][wysokosc] > 0)
+                    {
+                        for (int i = 0; i < 4; i++)
+                        {
+                            klocki[i].move(-grawitacja);
+                            Vector2f koordynaty = klocki[i].getPosition();
+                            int wysokosc = koordynaty.y / BLOCK_SIZE;
+                            int szerokosc = koordynaty.x / BLOCK_SIZE;
+                            plansza[szerokosc][wysokosc] = 1;
+
+                        }
+                        spawnPiece(window, 0);
+                        break;
+                    }
+                }
+                for (int i = 0; i < 4; i++)
+                {
+                    window.draw(klocki[i]);
+                }
+            }
+
            spadek.restart(); 
            for (int i = 0; i < 4; i++)
            {
+
                Vector2f koordynaty = klocki[i].getPosition();
                int wysokosc = koordynaty.y/BLOCK_SIZE;
                int szerokosc = koordynaty.x/ BLOCK_SIZE;
@@ -169,8 +248,8 @@ int main() {
                        plansza[szerokosc][wysokosc] = 1;
 
                    }
+                   
                    spawnPiece(window, 0);
-
                    break;
                }
            }
