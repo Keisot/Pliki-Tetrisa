@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <cstdlib>
+#include <random>
 using namespace sf;
 using namespace std;
 
@@ -112,11 +113,15 @@ Piece spawnPiece(RenderWindow& window, int shapeIndex) {
 
 Clock zegar;
 Clock spadek;
+Clock zegarKlawiatury;
+int randomNum = 0;
 
 int main() {
     RenderWindow window(VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "TETRIS - SFML 3 C++");
     window.setFramerateLimit(60);
-    spawnPiece(window, 0);
+    srand(time(0));
+    randomNum = rand() % 4;
+    spawnPiece(window, randomNum);
     for (int y = 0; y < BOARD_HEIGHT + 1; y++)
     {
         for (int x = 0; x < BOARD_WIDTH; x++)
@@ -125,9 +130,22 @@ int main() {
             {
                 plansza[x][y] = 0;
             }
-            if (y == BOARD_HEIGHT)
+            if (x == 0)
+            {
+                plansza[x][y] = 8;
+            }
+            if (x == 19)
+            {
+                plansza[x][y] = 8;
+            }
+
+            if (y == 0)
             {
                 plansza[x-1][y] = 8;
+            }
+            if (y == 19)
+            {
+                plansza[x][y] = 8;
             }
         }
 
@@ -150,86 +168,13 @@ int main() {
         
 
 
-        if (spadek.getElapsedTime().asSeconds() >= 0.05f)
+        if (spadek.getElapsedTime().asSeconds() >= 0.80f)
         {
 
             for (int i = 0; i < 4; i++)
             {
-                klocki[i].move(grawitacja); 
+                klocki[i].move(grawitacja);
             }
-            if (Keyboard::isKeyPressed(Keyboard::Key::D))
-            {
-                for (int i = 3; i >= 0; i--)
-                {
-                    klocki[i].move(prawo);
-                    Vector2f koordynaty = klocki[i].getPosition();
-                    int wysokosc = koordynaty.y / BLOCK_SIZE;
-                    int szerokosc = koordynaty.x / BLOCK_SIZE;
-                    
-                    if (plansza[szerokosc][wysokosc] > 0 or szerokosc == 20)
-                    {
-
-                        klocki[i].move(-prawo);
-                        break;
-                    }
-                }
-                for (int i = 0; i < 4; i++)
-                {
-                    window.draw(klocki[i]);
-                }
-                
-            }
-            if (Keyboard::isKeyPressed(Keyboard::Key::A))
-            {
-                for (int i = 0; i < 4; i++)
-                {
-                    klocki[i].move(-prawo);
-                    Vector2f koordynaty = klocki[i].getPosition();
-                    int wysokosc = koordynaty.y / BLOCK_SIZE;
-                    int szerokosc = koordynaty.x / BLOCK_SIZE;
-
-                    if (plansza[szerokosc][wysokosc] > 0 or szerokosc == -1)
-                    {
-                        klocki[i].move(prawo);
-                        break;
-                    }
-                }
-                for (int i = 0; i < 4; i++)
-                {
-                    window.draw(klocki[i]);
-                }
-
-            }
-            if (Keyboard::isKeyPressed(Keyboard::Key::S))
-            {
-                for (int i = 0; i < 4; i++)
-                {
-
-                    klocki[i].move(grawitacja);
-                    Vector2f koordynaty = klocki[i].getPosition();
-                    int wysokosc = koordynaty.y / BLOCK_SIZE;
-                    int szerokosc = koordynaty.x / BLOCK_SIZE;
-                    if (plansza[szerokosc][wysokosc] > 0)
-                    {
-                        for (int i = 0; i < 4; i++)
-                        {
-                            klocki[i].move(-grawitacja);
-                            Vector2f koordynaty = klocki[i].getPosition();
-                            int wysokosc = koordynaty.y / BLOCK_SIZE;
-                            int szerokosc = koordynaty.x / BLOCK_SIZE;
-                            plansza[szerokosc][wysokosc] = 1;
-
-                        }
-                        spawnPiece(window, 0);
-                        break;
-                    }
-                }
-                for (int i = 0; i < 4; i++)
-                {
-                    window.draw(klocki[i]);
-                }
-            }
-
            spadek.restart(); 
            for (int i = 0; i < 4; i++)
            {
@@ -245,16 +190,127 @@ int main() {
                        Vector2f koordynaty = klocki[i].getPosition();
                        int wysokosc = koordynaty.y / BLOCK_SIZE;
                        int szerokosc = koordynaty.x / BLOCK_SIZE;
-                       plansza[szerokosc][wysokosc] = 1;
+                       plansza[szerokosc][wysokosc] = randomNum+1;
 
                    }
-                   
-                   spawnPiece(window, 0);
+                   srand(time(0));
+                   randomNum = rand() % 4;
+                   spawnPiece(window, randomNum);
                    break;
                }
            }
 
         }
+
+        if (zegarKlawiatury.getElapsedTime().asSeconds() >= 0.08f)
+        {
+            zegarKlawiatury.restart();
+            if (Keyboard::isKeyPressed(Keyboard::Key::D))
+            {
+                
+                for (int i = 0; i < 4; i++)
+                {
+                    klocki[i].move(prawo);
+                }
+
+
+
+                for (int i = 3; i >= 0; i--)
+                {
+                    Vector2f koordynaty = klocki[i].getPosition();
+                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+
+                    if (plansza[szerokosc][wysokosc] > 0 or szerokosc == 20)
+                    {
+                        for (int j = 0; j < 4; j++)
+                        {
+                            klocki[j].move(-prawo);
+                        }
+                        
+                    }
+                }
+                for (int i = 0; i < 4; i++)
+                {
+                    window.draw(klocki[i]);
+                }
+
+            }
+            if (Keyboard::isKeyPressed(Keyboard::Key::A))
+            {
+                
+                for (int i = 0; i < 4; i++)
+                {
+                    klocki[i].move(-prawo);
+                }
+
+
+                for (int i = 0; i < 4; i++)
+                {
+
+                    Vector2f koordynaty = klocki[i].getPosition();
+                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+
+                    if (plansza[szerokosc][wysokosc] > 0 or szerokosc == -1)
+                    {
+                        for (int j = 0; j < 4; j++)
+                        {
+                            klocki[j].move(prawo);
+                        }
+                        break;
+                    }
+                }
+                for (int i = 0; i < 4; i++)
+                {
+                    window.draw(klocki[i]);
+                }
+
+            }
+
+
+            if (Keyboard::isKeyPressed(Keyboard::Key::S))
+            {
+                
+                for (int i = 0; i < 4; i++)
+                {
+                    klocki[i].move(grawitacja);
+                }
+
+
+                for (int i = 0; i < 4; i++)
+                {
+
+                    Vector2f koordynaty = klocki[i].getPosition();
+                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+                    if (plansza[szerokosc][wysokosc] > 0)
+                    {
+                        for (int i = 0; i < 4; i++)
+                        {
+                            klocki[i].move(-grawitacja);
+                            Vector2f koordynaty = klocki[i].getPosition();
+                            int wysokosc = koordynaty.y / BLOCK_SIZE;
+                            int szerokosc = koordynaty.x / BLOCK_SIZE;
+                            plansza[szerokosc][wysokosc] = randomNum+1;
+
+                        }
+
+                        srand(time(0));
+                        randomNum = rand() % 4;
+                        spawnPiece(window, randomNum);
+                        break;
+                    }
+                }
+                for (int i = 0; i < 4; i++)
+                {
+                    window.draw(klocki[i]);
+                }
+            }
+        }
+
+
+
 
         for (int i = 0; i < 4; i++)
         {
