@@ -1,4 +1,5 @@
 TETRIS [WiP]. Nintendo nie banuj proszę.
+Wszystko w C++. Póki co aby móc zagrać na swoim PC należy zainstalować bibliotekę SFML i ją poprawnie wdrożyć (robota na minimum 5h). Następnie pobrać wszystkie pliki z repozytorium i skompilować plik cpp (wszystkie te pliki w jednym folderze).
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Krótka instrukcja sterowania:
 A - lewo
