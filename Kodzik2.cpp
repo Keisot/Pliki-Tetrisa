@@ -6,13 +6,13 @@
 using namespace sf;
 using namespace std;
 
-const unsigned int WINDOW_WIDTH = 800;
-const unsigned int WINDOW_HEIGHT = 800;
+const unsigned int WINDOW_WIDTH = 480;
+const unsigned int WINDOW_HEIGHT = 880;
 
-const int BOARD_WIDTH = 20;
-const int BOARD_HEIGHT = 20;
-const int BLOCK_SIZE = 40; 
-int plansza[BOARD_HEIGHT + 1][BOARD_WIDTH];
+const int BOARD_WIDTH = 12;
+const int BOARD_HEIGHT = 22;
+const int BLOCK_SIZE = 40;
+int plansza[BOARD_WIDTH][BOARD_HEIGHT];
 Vector2f grawitacja(0.f, 40.f);
 Vector2f prawo(40.f, 0.f);
 
@@ -24,15 +24,15 @@ const Color COLORS[] = {
     Color::Blue,          // 2: J
     Color(255, 165, 0),   // 3: L 
     Color::Yellow,        // 4: O
-    Color::Green,         // 5: S
+    Color::Green,         // 5: Z
     Color(128, 0, 128),   // 6: T 
-    Color::Red,            // 7: Z
+    Color::Red,            // 7: S
     Color(0,0,0)       // 8 :NULL
 };
 struct Piece {
-    int type; 
+    int type;
     int x, y;
-    Vector2i shape[4]; 
+    Vector2i shape[4];
 };
 
 
@@ -40,7 +40,7 @@ void drawBoard(RenderWindow& window)
 {
     RectangleShape block(Vector2f(BLOCK_SIZE, BLOCK_SIZE));
 
-    block.setOutlineThickness(-1.0f); 
+    block.setOutlineThickness(-1.0f);
     block.setOutlineColor(Color(40, 40, 40));
 
     for (int y = 0; y < BOARD_HEIGHT; y++)
@@ -81,10 +81,14 @@ const Vector2i SHAPES[7][4] = {
     // 2 (type 3): L
     { { -1, 0 },{ 0, 0 },{ 1, 0 },{ 1, -1 } },
 
-    // 3 Kwadrat
+    // 3 Kwadrat O
     { { 0, 0 },{ 1, 0 },{ 0, -1 },{ 1, -1 } },
-    // 4 falownik1
-    { { -1, 0 },{ 0, 0 },{ 0, -1 },{ 1, -1 } }
+    // 4 falownik1 Z
+    { { -1, 0 },{ 0, 0 },{ 0, 1 },{ 1, 1 } },
+    // 5 T
+    { { -1, 0 },{ 0, 0 },{ 1, 0 },{ 0, -1 } },
+    // 6 S
+    { { -1, 0 },{ 0, 0 },{ 0, -1 },{ 1, -1 } },
 
 };
 
@@ -94,8 +98,8 @@ vector klocki(4, RectangleShape(Vector2f(BLOCK_SIZE, BLOCK_SIZE)));
 Piece spawnPiece(RenderWindow& window, int shapeIndex) {
     RectangleShape kloc(Vector2f(BLOCK_SIZE, BLOCK_SIZE));
     Piece p;
-    p.x = BOARD_WIDTH / 2;   
-    p.y = 1;                 
+    p.x = BOARD_WIDTH / 2;
+    p.y = 2;
 
     for (int i = 0; i < 4; ++i) {
         p.shape[i] = SHAPES[shapeIndex][i];
@@ -103,7 +107,7 @@ Piece spawnPiece(RenderWindow& window, int shapeIndex) {
         kloc.setPosition(Vector2f((p.x + p.shape[i].x) * BLOCK_SIZE, (p.y + p.shape[i].y) * BLOCK_SIZE));
         window.draw(kloc);
         klocki[i] = kloc;
-        
+
     }
     return p;
 
@@ -127,9 +131,9 @@ int main()
     RenderWindow window(VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "TETRIS - SFML 3 C++");
     window.setFramerateLimit(60);
     srand(time(0));
-    randomNum = rand() % 4;
+    randomNum = rand() % 7;
     spawnPiece(window, randomNum);
-    for (int y = 0; y < BOARD_HEIGHT + 1; y++)
+    for (int y = 0; y < BOARD_HEIGHT; y++)
     {
         for (int x = 0; x < BOARD_WIDTH; x++)
         {
@@ -141,23 +145,23 @@ int main()
             {
                 plansza[x][y] = 8;
             }
-            if (x == 19)
+            if (x == (BOARD_WIDTH-1))
             {
                 plansza[x][y] = 8;
             }
 
             if (y == 0)
             {
-                plansza[x-1][y] = 8;
+                plansza[x][y] = 8;
             }
-            if (y == 19)
+            if (y == (BOARD_HEIGHT-1))
             {
                 plansza[x][y] = 8;
             }
         }
 
     }
-    
+
 
 
 
@@ -172,7 +176,7 @@ int main()
             }
         }
         drawBoard(window);
-        
+
 
 
         if (spadek.getElapsedTime().asSeconds() >= 0.80f)
@@ -182,30 +186,30 @@ int main()
             {
                 klocki[i].move(grawitacja);
             }
-           spadek.restart(); 
-           for (int i = 0; i < 4; i++)
-           {
+            spadek.restart();
+            for (int i = 0; i < 4; i++)
+            {
 
-               Vector2f koordynaty = klocki[i].getPosition();
-               int wysokosc = koordynaty.y/BLOCK_SIZE;
-               int szerokosc = koordynaty.x/ BLOCK_SIZE;
-               if (plansza[szerokosc][wysokosc] > 0)
-               {
-                   for (int i = 0; i < 4; i++)
-                   {
-                       klocki[i].move(-grawitacja);
-                       Vector2f koordynaty = klocki[i].getPosition();
-                       int wysokosc = koordynaty.y / BLOCK_SIZE;
-                       int szerokosc = koordynaty.x / BLOCK_SIZE;
-                       plansza[szerokosc][wysokosc] = randomNum+1;
+                Vector2f koordynaty = klocki[i].getPosition();
+                int wysokosc = koordynaty.y / BLOCK_SIZE;
+                int szerokosc = koordynaty.x / BLOCK_SIZE;
+                if (plansza[szerokosc][wysokosc] > 0)
+                {
+                    for (int i = 0; i < 4; i++)
+                    {
+                        klocki[i].move(-grawitacja);
+                        Vector2f koordynaty = klocki[i].getPosition();
+                        int wysokosc = koordynaty.y / BLOCK_SIZE;
+                        int szerokosc = koordynaty.x / BLOCK_SIZE;
+                        plansza[szerokosc][wysokosc] = randomNum + 1;
 
-                   }
-                   srand(time(0));
-                   randomNum = rand() % 4;
-                   spawnPiece(window, randomNum);
-                   break;
-               }
-           }
+                    }
+                    srand(time(0));
+                    randomNum = rand() % 7;
+                    spawnPiece(window, randomNum);
+                    break;
+                }
+            }
 
         }
 
@@ -214,7 +218,7 @@ int main()
             zegarKlawiatury.restart();
             if (Keyboard::isKeyPressed(Keyboard::Key::D))
             {
-                
+
                 for (int i = 0; i < 4; i++)
                 {
                     klocki[i].move(prawo);
@@ -234,7 +238,7 @@ int main()
                         {
                             klocki[j].move(-prawo);
                         }
-                        
+
                     }
                 }
                 for (int i = 0; i < 4; i++)
@@ -245,7 +249,7 @@ int main()
             }
             if (Keyboard::isKeyPressed(Keyboard::Key::A))
             {
-                
+
                 for (int i = 0; i < 4; i++)
                 {
                     klocki[i].move(-prawo);
@@ -278,7 +282,7 @@ int main()
 
             if (Keyboard::isKeyPressed(Keyboard::Key::S))
             {
-                
+
                 for (int i = 0; i < 4; i++)
                 {
                     klocki[i].move(grawitacja);
@@ -299,12 +303,12 @@ int main()
                             Vector2f koordynaty = klocki[i].getPosition();
                             int wysokosc = koordynaty.y / BLOCK_SIZE;
                             int szerokosc = koordynaty.x / BLOCK_SIZE;
-                            plansza[szerokosc][wysokosc] = randomNum+1;
+                            plansza[szerokosc][wysokosc] = randomNum + 1;
 
                         }
 
                         srand(time(0));
-                        randomNum = rand() % 4;
+                        randomNum = rand() % 7;
                         spawnPiece(window, randomNum);
                         break;
                     }
