@@ -15,7 +15,7 @@ const int BLOCK_SIZE = 40;
 int plansza[BOARD_WIDTH][BOARD_HEIGHT];
 Vector2f grawitacja(0.f, 40.f);
 Vector2f prawo(40.f, 0.f);
-
+Vector2f obrot(0.f, 0.f);
 
 
 const Color COLORS[] = {
@@ -120,6 +120,7 @@ Clock zegar;
 Clock spadek;
 Clock zegarKlawiatury;
 int randomNum = 0;
+int ruch = 1;
 
 int main()
 {
@@ -132,6 +133,7 @@ int main()
     window.setFramerateLimit(60);
     srand(time(0));
     randomNum = rand() % 7;
+    randomNum = 0;
     spawnPiece(window, randomNum);
     for (int y = 0; y < BOARD_HEIGHT; y++)
     {
@@ -207,6 +209,7 @@ int main()
                     srand(time(0));
                     randomNum = rand() % 7;
                     spawnPiece(window, randomNum);
+                    ruch = 1;
                     break;
                 }
             }
@@ -278,7 +281,273 @@ int main()
                 }
 
             }
+            if (Keyboard::isKeyPressed(Keyboard::Key::W))
+            {
+                if (randomNum == 0)
+                {
+                    //Dla każdej pozycji inny ruch jest ruchem obrotowym, sa 4 rodzaje polozenia
+                    if (ruch == 5)
+                    {
+                        ruch = 1;
+                    }
 
+                    // 1 : polozenie bazowe [(-1,-1),0,(1,1),(2,2)]                
+                    if (ruch == 1)
+                    {
+                        for (int i = 0; i < 4; i++)
+                        {
+                            if (i == 0)
+                            {
+                                Vector2f obrot(80.f, 40.f);
+                                klocki[i].move(obrot);
+                                
+                            }
+                            else if (i == 1)
+                            {
+                                Vector2f obrot(40.f, 0.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 2)
+                            {
+                                Vector2f obrot(0.f, -40.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 3)
+                            {
+                                Vector2f obrot(-40.f, -80.f);
+                                klocki[i].move(obrot);
+                                for (int j = 0; j < 4; j++)
+                                {
+                                    Vector2f koordynaty = klocki[j].getPosition();
+                                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+                                    if (plansza[szerokosc][wysokosc] > 0)
+                                    {
+                                        for (int k = 0; k < 4; k++)
+                                        {
+                                            if (k == 0)
+                                            {
+                                                Vector2f obrot(80.f, 40.f);
+                                                klocki[k].move(-obrot);
+
+                                            }
+                                            else if (k == 1)
+                                            {
+                                                Vector2f obrot(40.f, 0.f);
+                                                klocki[k].move(-obrot);
+                                            }
+                                            else if (k == 2)
+                                            {
+                                                Vector2f obrot(0.f, -40.f);
+                                                klocki[k].move(-obrot);
+                                            }
+                                            else if (k == 3)
+                                            {
+                                                Vector2f obrot(-40.f, -80.f);
+                                                klocki[i].move(-obrot);
+                                            }
+                                        }
+                                        ruch--;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        ruch++;
+                    }
+                    // 2 - po jednym W [(2,1),(1,0),(0,-1),(-1,-2)]
+                    else if (ruch == 2)
+                    {
+                        for (int i = 0; i < 4; i++)
+                        {
+                            if (i == 0)
+                            {
+                                Vector2f obrot(-80.f, -40.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 1)
+                            {
+                                Vector2f obrot(-40.f, 0.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 2)
+                            {
+                                Vector2f obrot(0.f, 40.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 3)
+                            {
+                                Vector2f obrot(40.f, 80.f);
+                                klocki[i].move(obrot);
+                                for (int j = 0; j < 4; j++)
+                                {
+                                    Vector2f koordynaty = klocki[j].getPosition();
+                                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+                                    if (plansza[szerokosc][wysokosc] > 0)
+                                    {
+                                        for (int k = 0; k < 4; k++)
+                                        {
+                                            if (k == 0)
+                                            {
+                                                Vector2f obrot(-80.f, -40.f);
+                                                klocki[k].move(-obrot);
+
+                                            }
+                                            else if (k == 1)
+                                            {
+                                                Vector2f obrot(-40.f, 0.f);
+                                                klocki[k].move(-obrot);
+                                            }
+                                            else if (k == 2)
+                                            {
+                                                Vector2f obrot(0.f, 40.f);
+                                                klocki[k].move(-obrot);
+                                            }
+                                            else if (k == 3)
+                                            {
+                                                Vector2f obrot(40.f, 80.f);
+                                                klocki[i].move(-obrot);
+                                            }
+                                        }
+                                        ruch--;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        ruch++;
+                    }
+                    
+                    //Pozycja 3-cia [(-2,-1),(-1,0),(0,1),(1,2)]
+                    else if (ruch == 3)
+                    {
+                        for (int i = 0; i < 4; i++)
+                        {
+                            if (i == 0)
+                            {
+                                Vector2f obrot(40.f, 40.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 1)
+                            {
+                                Vector2f obrot(0.f, 0.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 2)
+                            {
+                                Vector2f obrot(-40.f, -40.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 3)
+                            {
+                                Vector2f obrot(-80.f, -80.f);
+                                klocki[i].move(obrot);
+                                for (int j = 0; j < 4; j++)
+                                {
+                                    Vector2f koordynaty = klocki[j].getPosition();
+                                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+                                    if (plansza[szerokosc][wysokosc] > 0)
+                                    {
+                                        for (int k = 0; k < 4; k++)
+                                        {
+                                            if (k == 0)
+                                            {
+                                                Vector2f obrot(40.f, 40.f);
+                                                klocki[k].move(-obrot);
+
+                                            }
+                                            else if (k == 1)
+                                            {
+                                                Vector2f obrot(0.f, 0.f);
+                                                klocki[k].move(-obrot);
+                                            }
+                                            else if (k == 2)
+                                            {
+                                                Vector2f obrot(-40.f, -40.f);
+                                                klocki[k].move(-obrot);
+                                            }
+                                            else if (k == 3)
+                                            {
+                                                Vector2f obrot(-80.f, -80.f);
+                                                klocki[i].move(-obrot);
+                                            }
+                                        }
+                                        ruch--;
+                                        break;
+                                    }
+                                }
+
+                            }
+                        }
+                        ruch++;
+                    }
+                    //Pozycja 4-ta [(1,1),0,(-1,-1),(-2,-2)]
+                    else if (ruch == 4)
+                    {
+                         for (int i = 0; i < 4; i++)
+                         {
+                            if (i == 0)
+                            {
+                                Vector2f obrot(-40.f, -40.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 1)
+                            {
+                                Vector2f obrot(0.f, 0.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 2)
+                            {
+                                Vector2f obrot(40.f, 40.f);
+                                klocki[i].move(obrot);
+                            }
+                            else if (i == 3)
+                            {
+                                Vector2f obrot(80.f, 80.f);
+                                klocki[i].move(obrot);
+                                for (int j = 0; j < 4; j++)
+                                {
+                                    Vector2f koordynaty = klocki[j].getPosition();
+                                    int wysokosc = koordynaty.y / BLOCK_SIZE;
+                                    int szerokosc = koordynaty.x / BLOCK_SIZE;
+                                    if (plansza[szerokosc][wysokosc] > 0)
+                                    {
+                                        for (int k = 0; k < 4; k++)
+                                        {
+                                            if (k == 0)
+                                            {
+                                                Vector2f obrot(-40.f, -40.f);
+                                                klocki[k].move(-obrot);
+
+                                            }
+                                            else if (k == 1)
+                                            {
+                                                Vector2f obrot(0.f, 0.f);
+                                                klocki[k].move(-obrot);
+                                            }
+                                            else if (k == 2)
+                                            {
+                                                Vector2f obrot(40.f, 40.f);
+                                                klocki[k].move(-obrot);
+                                            }
+                                            else if (k == 3)
+                                            {
+                                                Vector2f obrot(80.f, 80.f);
+                                                klocki[i].move(-obrot);
+                                            }
+                                        }
+                                        ruch--;
+                                        break;
+                                    }
+                                }
+                            }
+                         }
+                         ruch++;
+                    }
+                }
+            }
 
             if (Keyboard::isKeyPressed(Keyboard::Key::S))
             {
@@ -310,12 +579,14 @@ int main()
                         srand(time(0));
                         randomNum = rand() % 7;
                         spawnPiece(window, randomNum);
+                        ruch = 1;
                         break;
                     }
                 }
                 for (int i = 0; i < 4; i++)
                 {
                     window.draw(klocki[i]);
+                    
                 }
             }
         }
