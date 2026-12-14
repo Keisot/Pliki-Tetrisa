@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "CVL\\x64\\Debug\\Kodzik2.obj",
+            "outputs": [
+                "CVL\\x64\\Debug\\Kodzik2.cpp.obj.dt.module.json",
+                "CVL\\x64\\Debug\\Kodzik2.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

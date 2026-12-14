@@ -18,7 +18,8 @@ Vector2f prawo(40.f, 0.f);
 Vector2f obrot(0.f, 0.f);
 
 
-const Color COLORS[] = {
+const Color COLORS[] =
+{
     Color(20, 20, 20),    // 0: 
     Color::Cyan,          // 1: I
     Color::Blue,          // 2: J
@@ -27,9 +28,11 @@ const Color COLORS[] = {
     Color::Green,         // 5: Z
     Color(128, 0, 128),   // 6: T 
     Color::Red,            // 7: S
-    Color(0,0,0)       // 8 :NULL
+    Color(0,0,0),       // 8: NULL
+    Color(255,255,255) // 9: White
 };
-struct Piece {
+struct Piece
+{
     int type;
     int x, y;
     Vector2i shape[4];
@@ -62,6 +65,75 @@ void drawBoard(RenderWindow& window)
     }
 }
 
+Clock zegarKlawiatury;
+
+void Lina(RenderWindow& window)
+{
+    Clock zegarAnimacji;
+    
+
+    //SPRAWDZANIE CZY NIE MA JAKIEJŚ WYPEŁNIONEJ LINII
+    for (int y = 1; y < BOARD_HEIGHT-1; y++)
+    {
+        int linia = 0;
+        for (int x = 1; x < BOARD_WIDTH-1; x++)
+        {
+            if (plansza[x][y] == 0)
+            {
+                linia = 1;
+                break;
+            }
+
+
+        }
+        if (linia == 0)
+        {
+
+            //ANIMACJA USUWANIA LINII
+            zegarAnimacji.restart();
+            int i = 1;
+            while (i < 11)
+            {
+                if (zegarAnimacji.getElapsedTime().asSeconds() >= 0.05f)
+                {
+                    zegarAnimacji.restart();
+
+                    plansza[i][y] = 9;
+
+                    window.clear(Color::Black);
+                    drawBoard(window);
+                    window.display();
+                    i++;
+                }
+
+            }
+            //RZECZYWISTE USUWANIE LINII
+            for (int i = 1; i < 11; i++)
+            {
+                plansza[i][y] = 0;
+
+            }
+            //GRAWITACJA ULTRA
+            for (int i = y-1; i > 1; i--)
+            {
+                for (int j = 1; j < 11; j++)
+                {
+
+                    if (plansza[j][i] > 0)
+                    {
+                        plansza[j][i+1] = plansza[j][i];
+                        plansza[j][i] = 0;
+                    }
+                }
+
+            }
+            linia = 0;
+        }
+        
+    }
+    
+    drawBoard(window);
+}
 
 
 
@@ -118,7 +190,7 @@ Piece spawnPiece(RenderWindow& window, int shapeIndex) {
 
 Clock zegar;
 Clock spadek;
-Clock zegarKlawiatury;
+
 int randomNum = 0;
 int ruch = 1;
 
@@ -162,7 +234,9 @@ int main()
             }
         }
 
+
     }
+    
 
 
 
@@ -183,6 +257,8 @@ int main()
 
         if (spadek.getElapsedTime().asSeconds() >= 0.80f)
         {
+
+
 
             for (int i = 0; i < 4; i++)
             {
@@ -214,6 +290,7 @@ int main()
                 }
             }
 
+            Lina(window);
         }
 
         if (zegarKlawiatury.getElapsedTime().asSeconds() >= 0.08f)
@@ -241,6 +318,7 @@ int main()
                         {
                             klocki[j].move(-prawo);
                         }
+                        Lina(window);
 
                     }
                 }
@@ -248,6 +326,7 @@ int main()
                 {
                     window.draw(klocki[i]);
                 }
+                
 
             }
             if (Keyboard::isKeyPressed(Keyboard::Key::A))
@@ -578,7 +657,9 @@ int main()
 
                         srand(time(0));
                         randomNum = rand() % 7;
+                        
                         spawnPiece(window, randomNum);
+                        
                         ruch = 1;
                         break;
                     }
@@ -588,6 +669,8 @@ int main()
                     window.draw(klocki[i]);
                     
                 }
+                Lina(window);
+                
             }
         }
 
