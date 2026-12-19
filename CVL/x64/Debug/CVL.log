@@ -1,7 +1,7 @@
 ﻿  Kodzik2.cpp
 C:\Users\User\source\SFML-3.0.0\include\SFML\System\Exception.hpp(41,47): warning C4275: interfejs niebędący interfejsem dll class "std::runtime_error"użyto jako podstawowego dla interfejsu biblioteki dll class "sf::Exception"
   (kompilowanie pliku źródłowego „Kodzik2.cpp”)
-      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\stdexcept(100,30):
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\stdexcept(100,30):
       zobacz deklarację „std::runtime_error”
       C:\Users\User\source\SFML-3.0.0\include\SFML\System\Exception.hpp(41,23):
       zobacz deklarację „sf::Exception”
@@ -16,118 +16,158 @@ C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(59,42): warning C4244:         
 C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(59,42): warning C4244:         [
 C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(59,42): warning C4244:             T=float
 C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(59,42): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,91): warning C4244: "argument": konwersja z "int" do "T", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,91): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,91): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,91): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,91): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,56): warning C4244: "argument": konwersja z "int" do "T", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,56): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,56): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,56): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(174,56): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(195,28): warning C4834: odrzucenie wartości zwracanej funkcji z atrybutem [[nodiscard]]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(201,15): warning C4244: "argument": konwersja z "time_t" do "unsigned int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(267,30): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(267,30): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(267,30): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(267,30): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(267,30): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(268,31): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(268,31): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(268,31): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(268,31): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(268,31): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(275,38): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(275,38): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(275,38): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(275,38): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(275,38): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(276,39): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(276,39): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(276,39): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(276,39): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(276,39): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(280,31): warning C4244: "argument": konwersja z "time_t" do "unsigned int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(307,34): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(307,34): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(307,34): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(307,34): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(307,34): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(308,35): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(308,35): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(308,35): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(308,35): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(308,35): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(340,34): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(340,34): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(340,34): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(340,34): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(340,34): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(341,35): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(341,35): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(341,35): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(341,35): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(341,35): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(396,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(396,50): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(396,50): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(396,50): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(396,50): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(397,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(397,51): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(397,51): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(397,51): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(397,51): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(459,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(459,50): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(459,50): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(459,50): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(459,50): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(460,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(460,51): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(460,51): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(460,51): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(460,51): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(523,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(523,50): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(523,50): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(523,50): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(523,50): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(524,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(524,51): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(524,51): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(524,51): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(524,51): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(587,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(587,50): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(587,50): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(587,50): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(587,50): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(588,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(588,51): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(588,51): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(588,51): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(588,51): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(639,34): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(639,34): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(639,34): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(639,34): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(639,34): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(640,35): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(640,35): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(640,35): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(640,35): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(640,35): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(647,42): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(647,42): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(647,42): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(647,42): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(647,42): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(648,43): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(648,43): warning C4244:         with
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(648,43): warning C4244:         [
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(648,43): warning C4244:             T=float
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(648,43): warning C4244:         ]
-C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(653,35): warning C4244: "argument": konwersja z "time_t" do "unsigned int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,91): warning C4244: "argument": konwersja z "int" do "T", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,91): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,91): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,91): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,91): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,56): warning C4244: "argument": konwersja z "int" do "T", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,56): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,56): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,56): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(179,56): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(200,28): warning C4834: odrzucenie wartości zwracanej funkcji z atrybutem [[nodiscard]]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(206,15): warning C4244: "argument": konwersja z "time_t" do "unsigned int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(272,30): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(272,30): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(272,30): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(272,30): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(272,30): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(273,31): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(273,31): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(273,31): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(273,31): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(273,31): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(280,38): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(280,38): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(280,38): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(280,38): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(280,38): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(281,39): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(281,39): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(281,39): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(281,39): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(281,39): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(285,31): warning C4244: "argument": konwersja z "time_t" do "unsigned int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(312,34): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(312,34): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(312,34): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(312,34): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(312,34): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(313,35): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(313,35): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(313,35): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(313,35): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(313,35): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(345,34): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(345,34): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(345,34): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(345,34): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(345,34): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(346,35): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(346,35): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(346,35): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(346,35): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(346,35): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(401,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(401,50): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(401,50): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(401,50): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(401,50): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(402,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(402,51): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(402,51): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(402,51): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(402,51): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(464,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(464,50): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(464,50): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(464,50): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(464,50): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(465,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(465,51): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(465,51): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(465,51): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(465,51): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(528,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(528,50): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(528,50): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(528,50): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(528,50): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(529,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(529,51): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(529,51): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(529,51): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(529,51): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(592,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(592,50): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(592,50): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(592,50): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(592,50): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(593,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(593,51): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(593,51): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(593,51): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(593,51): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(665,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(665,50): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(665,50): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(665,50): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(665,50): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(666,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(666,51): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(666,51): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(666,51): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(666,51): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(728,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(728,50): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(728,50): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(728,50): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(728,50): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(729,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(729,51): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(729,51): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(729,51): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(729,51): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(792,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(792,50): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(792,50): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(792,50): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(792,50): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(793,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(793,51): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(793,51): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(793,51): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(793,51): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(856,50): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(856,50): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(856,50): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(856,50): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(856,50): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(857,51): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(857,51): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(857,51): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(857,51): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(857,51): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(908,34): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(908,34): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(908,34): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(908,34): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(908,34): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(909,35): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(909,35): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(909,35): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(909,35): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(909,35): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(916,42): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(916,42): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(916,42): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(916,42): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(916,42): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(917,43): warning C4244: "inicjowanie": konwersja z "T" do "int", możliwa utrata danych
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(917,43): warning C4244:         with
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(917,43): warning C4244:         [
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(917,43): warning C4244:             T=float
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(917,43): warning C4244:         ]
+C:\Users\User\source\repos\Cwel\Cwel\Kodzik2.cpp(922,35): warning C4244: "argument": konwersja z "time_t" do "unsigned int", możliwa utrata danych
   CVL.vcxproj -> C:\Users\User\source\repos\Cwel\Cwel\x64\Debug\CVL.exe
